@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALT-K - Universal AI Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="dark">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div>
+            <p class="brand-kicker">Universal AI Interface</p>
+            <h1 id="appName">ALT-K JARVIS</h1>
+          </div>
+          <button class="icon-btn mobile-only" id="closeSidebarBtn" title="Close sidebar">
+            ✕
+          </button>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">+ New Chat</button>
+
+        <div class="history-wrap">
+          <h2>Chat History</h2>
+          <ul id="chatHistoryList"></ul>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" title="Open sidebar">
+            ☰
+          </button>
+          <div class="title-wrap">
+            <h2 id="modeTitle">ALT-K</h2>
+            <p id="modeSubtitle">Universal assistant mode active</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn" id="themeToggleBtn" title="Toggle theme">◐</button>
+            <button class="primary-btn" id="settingsBtn">Settings</button>
+          </div>
+        </header>
+
+        <section class="chat-window" id="chatWindow">
+          <div class="empty-state" id="emptyState">
+            <h3>Welcome to <span id="welcomeName">ALT-K</span></h3>
+            <p>Ask anything. Your AI persona, model, and chat history are fully customizable.</p>
+          </div>
+        </section>
+
+        <form class="composer" id="chatForm">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Type your message..."
+            required
+          ></textarea>
+          <button type="submit" class="primary-btn" id="sendBtn">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settingsModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Settings</h3>
+          <button class="icon-btn" id="closeSettingsBtn">✕</button>
+        </div>
+
+        <div class="modal-content">
+          <label class="field">
+            <span>OpenRouter API Key</span>
+            <input id="apiKeyInput" type="password" placeholder="sk-or-v1-..." />
+          </label>
+
+          <label class="field">
+            <span>Model Name</span>
+            <input id="modelInput" type="text" placeholder="openai/gpt-4o-mini" />
+          </label>
+
+          <label class="field">
+            <span>Custom System Prompt</span>
+            <textarea
+              id="systemPromptInput"
+              rows="4"
+              placeholder="Optional: write your own system prompt. Leave empty to use ALT-K default prompt."
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>Theme</span>
+            <select id="themeSelect">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+              <option value="neon">Neon</option>
+              <option value="blue">Blue</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span>Your Personas</span>
+            <div class="mode-grid" id="personaList"></div>
+          </div>
+
+          <div class="field">
+            <span>Create Persona</span>
+            <input id="personaNameInput" type="text" placeholder="Persona name (e.g. Jarvis)" />
+            <textarea
+              id="personaPromptInput"
+              rows="3"
+              placeholder="Persona system prompt (how it should behave)"
+            ></textarea>
+            <button type="button" class="secondary-btn" id="createPersonaBtn">Create Persona</button>
+            <small id="personaStatusText"></small>
+          </div>
+
+        </div>
+
+        <div class="modal-actions">
+          <button class="secondary-btn" id="resetSettingsBtn">Reset</button>
+          <button class="primary-btn" id="saveSettingsBtn">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
